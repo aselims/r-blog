@@ -1,0 +1,30 @@
+# Source files
+src/
+tsconfig.json
+
+# Development files
+examples/
+*.test.*
+*.spec.*
+
+# Documentation that shouldn't be in npm package
+CONTRIBUTING.md
+CHANGELOG.md
+
+# Git files
+.git/
+.gitignore
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Development dependencies
+node_modules/
