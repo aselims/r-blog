@@ -56,7 +56,7 @@ export class PluginManager implements IPluginManager {
       const hook = plugin[hookName];
       if (typeof hook === 'function') {
         try {
-          const result = hook.apply(plugin, args);
+          const result = (hook as any)(...args);
           if (result !== undefined) {
             results.push(result);
           }
@@ -76,7 +76,7 @@ export class PluginManager implements IPluginManager {
       const hook = plugin[hookName];
       if (typeof hook === 'function') {
         try {
-          const result = await hook.apply(plugin, args);
+          const result = await (hook as any)(...args);
           if (result !== undefined) {
             results.push(result);
           }

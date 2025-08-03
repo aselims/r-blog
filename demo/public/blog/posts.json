@@ -1,0 +1,49 @@
+{
+  "posts": [
+    {
+      "title": "Getting Started with R-Blog",
+      "slug": "getting-started",
+      "date": "2024-01-15",
+      "excerpt": "Learn how to integrate the R-Blog module into your React application with this comprehensive guide.",
+      "author": "Jane Doe",
+      "tags": ["react", "blog", "tutorial"],
+      "readTime": "5 min read"
+    },
+    {
+      "title": "Building Custom Plugins",
+      "slug": "custom-plugins",
+      "date": "2024-01-20",
+      "excerpt": "Extend R-Blog functionality by creating your own custom plugins with our plugin system.",
+      "author": "John Smith",
+      "tags": ["plugins", "development", "customization"],
+      "readTime": "8 min read"
+    },
+    {
+      "title": "Theming Your Blog",
+      "slug": "theming-guide",
+      "date": "2024-01-25",
+      "excerpt": "Customize the look and feel of your blog with built-in themes or create your own custom theme.",
+      "author": "Alice Johnson",
+      "tags": ["theming", "css", "design"],
+      "readTime": "6 min read"
+    },
+    {
+      "title": "Advanced Configuration",
+      "slug": "advanced-config",
+      "date": "2024-02-01",
+      "excerpt": "Deep dive into advanced configuration options and best practices for production deployments.",
+      "author": "Bob Wilson",
+      "tags": ["configuration", "production", "optimization"],
+      "readTime": "10 min read"
+    },
+    {
+      "title": "Working with Markdown",
+      "slug": "markdown-guide",
+      "date": "2024-02-05",
+      "excerpt": "Master markdown formatting for your blog posts with this comprehensive guide and examples.",
+      "author": "Sarah Brown",
+      "tags": ["markdown", "writing", "formatting"],
+      "readTime": "4 min read"
+    }
+  ]
+}

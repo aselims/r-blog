@@ -35,25 +35,27 @@ export const BlogHeader: React.FC<BlogHeaderProps> = ({
   };
 
   return (
-    <header className={`bg-white shadow-sm ${config.customStyles?.header || ''}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <header className={`bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-10 ${config.customStyles?.header || ''}`}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <button 
-              onClick={handleBack}
-              className="mr-4 p-2 rounded-full hover:bg-gray-100"
-              aria-label="Go back"
-            >
-              <ArrowLeft className="h-5 w-5 text-gray-600" />
-            </button>
-            <h1 className="text-2xl font-bold text-gray-900">
+            {isPostView && (
+              <button 
+                onClick={handleBack}
+                className="mr-4 p-2 rounded-xl hover:bg-slate-100 transition-colors"
+                aria-label="Go back"
+              >
+                <ArrowLeft className="h-5 w-5 text-slate-600" />
+              </button>
+            )}
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 bg-clip-text text-transparent">
               {config.title}
             </h1>
           </div>
           {isPostView && config.enableShare && (
             <button
               onClick={handleShare}
-              className="p-2 rounded-full hover:bg-gray-100 text-gray-600"
+              className="p-3 rounded-xl hover:bg-slate-100 text-slate-600 transition-colors"
               aria-label="Share post"
             >
               <Share2 className="h-5 w-5" />

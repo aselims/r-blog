@@ -16,10 +16,11 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   };
 
   return (
-    <div className="flex justify-center items-center h-64">
+    <div className="flex flex-col justify-center items-center h-80">
       <div 
-        className={`animate-spin rounded-full border-t-2 border-b-2 ${color} ${sizeClasses[size]}`}
+        className={`animate-spin rounded-full border-2 border-slate-200 border-t-blue-600 ${sizeClasses[size]}`}
       />
+      <p className="mt-6 text-slate-500 text-lg font-medium">Loading articles...</p>
     </div>
   );
 };

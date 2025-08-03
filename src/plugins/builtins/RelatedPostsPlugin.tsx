@@ -27,7 +27,7 @@ const RelatedPostsComponent: React.FC<RelatedPostsProps> = ({
       .filter(post => post.slug !== currentPost.slug)
       .map(post => {
         const sharedTags = post.tags?.filter(tag => 
-          currentPost.tags?.includes(tag)
+          currentPost.tags?.indexOf(tag) !== -1
         ) || [];
         
         return {

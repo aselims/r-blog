@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { BlogConfig, BlogPost, UseBlogReturn } from '../types';
 
 const BlogContext = createContext<UseBlogReturn | null>(null);
@@ -19,6 +19,7 @@ interface BlogProviderProps {
 export const BlogProvider: React.FC<BlogProviderProps> = ({ config, children }) => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [currentPost, setCurrentPost] = useState<string>('');
+  const [currentSlug, setCurrentSlug] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +40,7 @@ export const BlogProvider: React.FC<BlogProviderProps> = ({ config, children }) 
     return await response.text();
   };
 
-  const fetchPosts = async (): Promise<void> => {
+  const fetchPosts = useCallback(async (): Promise<void> => {
     setLoading(true);
     setError(null);
     try {
@@ -51,23 +52,29 @@ export const BlogProvider: React.FC<BlogProviderProps> = ({ config, children }) 
     } finally {
       setLoading(false);
     }
-  };
+  }, [config.fetchPosts]);
 
-  const fetchPost = async (slug: string): Promise<void> => {
+  const fetchPost = useCallback(async (slug: string): Promise<void> => {
+    if (currentSlug === slug && currentPost) {
+      return; // Don't refetch the same post
+    }
+    
     setLoading(true);
     setError(null);
     try {
       const fetchFunction = config.fetchPost || defaultFetchPost;
       const content = await fetchFunction(slug);
       setCurrentPost(content);
+      setCurrentSlug(slug);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch post');
+      setCurrentSlug('');
     } finally {
       setLoading(false);
     }
-  };
+  }, [config.fetchPost, currentSlug, currentPost]);
 
-  const searchPosts = (query: string): BlogPost[] => {
+  const searchPosts = useCallback((query: string): BlogPost[] => {
     if (!query.trim()) return posts;
     
     const lowercaseQuery = query.toLowerCase();
@@ -76,17 +83,17 @@ export const BlogProvider: React.FC<BlogProviderProps> = ({ config, children }) 
       post.excerpt.toLowerCase().includes(lowercaseQuery) ||
       post.tags?.some(tag => tag.toLowerCase().includes(lowercaseQuery))
     );
-  };
+  }, [posts]);
 
-  const getPostsByTag = (tag: string): BlogPost[] => {
+  const getPostsByTag = useCallback((tag: string): BlogPost[] => {
     return posts.filter(post => 
       post.tags?.some(postTag => postTag.toLowerCase() === tag.toLowerCase())
     );
-  };
+  }, [posts]);
 
   useEffect(() => {
     fetchPosts();
-  }, []);
+  }, [fetchPosts]);
 
   const value: UseBlogReturn = {
     posts,

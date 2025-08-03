@@ -8,6 +8,7 @@ export { SocialSharePlugin } from './builtins/SocialSharePlugin';
 export { RelatedPostsPlugin } from './builtins/RelatedPostsPlugin';
 
 // Plugin utilities
+import { BlogPlugin } from './types';
 export const createPlugin = (plugin: Partial<BlogPlugin> & { name: string; version: string }): BlogPlugin => {
   return {
     description: '',
@@ -16,6 +17,11 @@ export const createPlugin = (plugin: Partial<BlogPlugin> & { name: string; versi
 };
 
 // Plugin registration helper
+import { ReadingTimePlugin } from './builtins/ReadingTimePlugin';
+import { SocialSharePlugin } from './builtins/SocialSharePlugin';
+import { RelatedPostsPlugin } from './builtins/RelatedPostsPlugin';
+import { blogPluginManager } from './PluginManager';
+
 export const registerBuiltinPlugins = () => {
   blogPluginManager.register(ReadingTimePlugin);
   blogPluginManager.register(SocialSharePlugin);

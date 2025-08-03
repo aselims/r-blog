@@ -1,0 +1,65 @@
+# Page snapshot
+
+```yaml
+- banner:
+  - button "Go back":
+    - img
+  - heading "R-Blog Demo" [level=1]
+- main:
+  - img
+  - textbox "Search posts..."
+  - heading "Filter by tags:" [level=3]
+  - button "blog"
+  - button "configuration"
+  - button "css"
+  - button "customization"
+  - button "design"
+  - button "development"
+  - button "formatting"
+  - button "markdown"
+  - button "optimization"
+  - button "plugins"
+  - button "production"
+  - button "react"
+  - button "theming"
+  - button "tutorial"
+  - button "writing"
+  - paragraph: January 15, 2024
+  - text: 5 min read
+  - heading "Getting Started with R-Blog" [level=2]
+  - paragraph: By Jane Doe
+  - paragraph: Learn how to integrate the R-Blog module into your React application with this comprehensive guide.
+  - text: react blog tutorial
+  - button "Read more →"
+  - paragraph: January 20, 2024
+  - text: 8 min read
+  - heading "Building Custom Plugins" [level=2]
+  - paragraph: By John Smith
+  - paragraph: Extend R-Blog functionality by creating your own custom plugins with our plugin system.
+  - text: plugins development customization
+  - button "Read more →"
+  - paragraph: January 25, 2024
+  - text: 6 min read
+  - heading "Theming Your Blog" [level=2]
+  - paragraph: By Alice Johnson
+  - paragraph: Customize the look and feel of your blog with built-in themes or create your own custom theme.
+  - text: theming css design
+  - button "Read more →"
+  - paragraph: February 1, 2024
+  - text: 10 min read
+  - heading "Advanced Configuration" [level=2]
+  - paragraph: By Bob Wilson
+  - paragraph: Deep dive into advanced configuration options and best practices for production deployments.
+  - text: configuration production optimization
+  - button "Read more →"
+  - paragraph: February 5, 2024
+  - text: 4 min read
+  - heading "Working with Markdown" [level=2]
+  - paragraph: By Sarah Brown
+  - paragraph: Master markdown formatting for your blog posts with this comprehensive guide and examples.
+  - text: markdown writing formatting
+  - button "Read more →"
+- contentinfo:
+  - paragraph: © 2025 R-Blog Demo. All rights reserved.
+  - button "Back to Home"
+```

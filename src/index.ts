@@ -23,7 +23,12 @@ export type {
   UseBlogReturn
 } from './types';
 
+// Plugin system
+export { blogPluginManager, PluginManager } from './plugins/PluginManager';
+export type { BlogPlugin } from './plugins/types';
+
 // Default configurations
+import { BlogConfig } from './types';
 export const defaultBlogConfig: Partial<BlogConfig> = {
   title: 'Blog',
   basePath: '/blog',
